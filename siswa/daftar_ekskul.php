@@ -1,5 +1,4 @@
 <?php
-// siswa/daftar_ekskul.php
 session_start();
 require_once __DIR__ . '/../pengaturan/db.php';
 
@@ -17,7 +16,6 @@ $siswa_id = intval($_SESSION['siswa_id']);
 
 include __DIR__ . '/../muat/header.php';
 
-// ambil daftar ekskul
 $res = $mysqli->query("SELECT id, name, description FROM ekstrakurikuler ORDER BY name");
 ?>
 
@@ -41,7 +39,6 @@ $res = $mysqli->query("SELECT id, name, description FROM ekstrakurikuler ORDER B
                     <?php while ($row = $res->fetch_assoc()):
                         $ekskul_id = (int)$row['id'];
 
-                        // cek apakah siswa sudah terdaftar di ekskul ini
                         $chk = $mysqli->prepare("SELECT id FROM pendaftaran WHERE siswa_id = ? AND ekskul_id = ?");
                         $chk->bind_param('ii', $siswa_id, $ekskul_id);
                         $chk->execute();

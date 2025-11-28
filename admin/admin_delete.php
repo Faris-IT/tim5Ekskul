@@ -1,5 +1,4 @@
 <?php
-// admin/admin_delete.php
 session_start();
 if ($_SESSION['role'] !== 'admin') {
     header('Location: ../verif/login_admin.php');

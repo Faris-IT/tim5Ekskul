@@ -5,11 +5,9 @@ if ($_SESSION['role'] !== 'admin') {
     exit;
 }
 
-// admin/pendaftaran_tambah.php
 require_once __DIR__ . '/../pengaturan/db.php';
 $errors = [];
 
-# ambil daftar siswa & ekskul
 $siswa_q = $mysqli->query("SELECT id, nis, nama FROM siswa ORDER BY nama");
 $ekskul_q = $mysqli->query("SELECT id, name FROM ekstrakurikuler ORDER BY name");
 
@@ -18,12 +16,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $ekskul_id = isset($_POST['ekskul_id']) ? intval($_POST['ekskul_id']) : 0;
     $alasan = trim($_POST['alasan'] ?? '');
 
-    // Validasi
     if ($siswa_id <= 0) $errors[] = "Pilih siswa.";
     if ($ekskul_id <= 0) $errors[] = "Pilih ekskul.";
     if (strlen($alasan) < 10) $errors[] = "Alasan minimal 10 karakter.";
 
-    // cek duplicate (aplikasi-level)
     if (empty($errors)) {
         $check = $mysqli->prepare("SELECT id FROM pendaftaran WHERE siswa_id = ? AND ekskul_id = ?");
         $check->bind_param('ii', $siswa_id, $ekskul_id);
@@ -35,7 +31,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $check->close();
     }
 
-    // Insert
     if (empty($errors)) {
         $ins = $mysqli->prepare("INSERT INTO pendaftaran (siswa_id, ekskul_id, alasan) VALUES (?, ?, ?)");
         $ins->bind_param('iis', $siswa_id, $ekskul_id, $alasan);
@@ -43,7 +38,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header("Location: pendaftaran.php?msg=added");
             exit;
         } else {
-            // jika DB unique constraint memicu
             if ($mysqli->errno === 1062) $errors[] = "Pendaftaran duplikat (constraint DB).";
             else $errors[] = "Gagal menyimpan: " . $mysqli->error;
         }
@@ -68,7 +62,6 @@ include __DIR__ . '/../muat/header.php';
     <select name="siswa_id" class="form-select" required>
       <option value="">-- Pilih Siswa --</option>
       <?php
-        // reset pointer jika form submit gagal dan kita ingin menandai selected (optional)
         $siswa_q->data_seek(0);
         while($s = $siswa_q->fetch_assoc()):
       ?>

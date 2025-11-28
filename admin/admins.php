@@ -1,5 +1,4 @@
 <?php
-// admin/admins.php
 session_start();
 if ($_SESSION['role'] !== 'admin') {
     header('Location: ../verif/login_admin.php');
@@ -10,7 +9,6 @@ require_once __DIR__ . '/../pengaturan/db.php';
 if (empty($_SESSION['admin_id'])) { header('Location: ../verif/login_admin.php'); exit; }
 include __DIR__ . '/../muat/header.php';
 
-// search + pagination
 $search = trim($_GET['q'] ?? '');
 $page = max(1, intval($_GET['page'] ?? 1));
 $perPage = 10;

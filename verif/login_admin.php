@@ -3,7 +3,6 @@ session_start();
 require_once __DIR__ . '/../pengaturan/db.php';
 include __DIR__ . '/../muat/header_login.php';
 
-// jika sudah login
 if (!empty($_SESSION['admin_id'])) {
     header('Location: ../admin/dashboard.php');
     exit;
@@ -27,13 +26,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($result->num_rows === 1) {
             $row = $result->fetch_assoc();
 
-            if ($password === $row['password']) {   // tanpa hash
+            if ($password === $row['password']) {
                 session_regenerate_id(true);
                 $_SESSION['admin_id'] = $row['id'];
                 $_SESSION['admin_username'] = $row['username'];
                 $_SESSION['admin_fullname'] = $row['fullname'];
 
-                // Role
                 $_SESSION['role'] = 'admin';
 
                 header('Location: ../admin/dashboard.php');
@@ -49,17 +47,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<!-- ======================= DESAIN LOGIN ======================= -->
 <div class="login-wrapper">
   <div class="login-card">
 
-    <!-- Bagian kiri -->
     <div class="login-left">
       <h1 class="brand">E-Ekskul</h1>
       <p>Selamat datang di E-Ekskul</p>
     </div>
 
-    <!-- Bagian kanan -->
     <div class="login-right">
       <h3>Login Admin</h3>
 
@@ -95,7 +90,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   </div>
 </div>
 
-<!-- ======================= STYLE LOGIN ======================= -->
 <style>
 .login-wrapper {
   width: 100%;

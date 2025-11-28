@@ -10,7 +10,6 @@ include __DIR__ . '/../muat/header.php';
 
 $search = isset($_GET['q']) ? trim($_GET['q']) : '';
 
-// Perbaikan kolom: s.nama DAN e.name
 $sql = "SELECT p.id, p.alasan, p.created_at, p.updated_at,
                s.nis, s.nama AS siswa_name,
                e.name AS ekskul_name
@@ -43,12 +42,11 @@ if ($search !== '') {
 
 <table class="table table-striped">
   <thead>
-    <tr><th>#</th><th>NIS</th><th>Siswa</th><th>Ekskul</th><th>Alasan</th><th>Waktu</th><th>Aksi</th></tr>
+    <tr><th>NIS</th><th>Siswa</th><th>Ekskul</th><th>Alasan</th><th>Waktu</th><th>Aksi</th></tr>
   </thead>
   <tbody>
   <?php while($row = $result->fetch_assoc()): ?>
     <tr>
-      <td><?= $row['id'] ?></td>
       <td><?= htmlspecialchars($row['nis'] ?? '') ?></td>
       <td><?= htmlspecialchars($row['siswa_name'] ?? '') ?></td>
       <td><?= htmlspecialchars($row['ekskul_name'] ?? '') ?></td>

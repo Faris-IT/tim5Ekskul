@@ -1,5 +1,4 @@
 <?php
-// siswa/daftar_form.php
 session_start();
 require_once __DIR__ . '/../pengaturan/db.php';
 
@@ -18,7 +17,6 @@ $ekskul_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 $errors = [];
 $success = false;
 
-// ambil data ekskul
 $stmt = $mysqli->prepare("SELECT id, name, description FROM ekstrakurikuler WHERE id = ?");
 $stmt->bind_param('i', $ekskul_id);
 $stmt->execute();
@@ -37,7 +35,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = "Alasan minimal 10 karakter.";
     }
 
-    // cek duplikat
     if (empty($errors)) {
         $chk = $mysqli->prepare("SELECT id FROM pendaftaran WHERE siswa_id = ? AND ekskul_id = ?");
         $chk->bind_param('ii', $siswa_id, $ekskul_id);

@@ -1,5 +1,4 @@
 <?php
-// siswa/riwayat.php
 session_start();
 require_once __DIR__ . '/../pengaturan/db.php';
 
@@ -15,7 +14,6 @@ if (empty($_SESSION['siswa_id'])) {
 
 $siswa_id = intval($_SESSION['siswa_id']);
 
-// handle delete pendaftaran
 if (isset($_GET['action'], $_GET['id']) && $_GET['action'] === 'delete') {
     $del_id = intval($_GET['id']);
 
@@ -35,7 +33,6 @@ if (isset($_GET['action'], $_GET['id']) && $_GET['action'] === 'delete') {
     $chk->close();
 }
 
-// ambil riwayat pendaftaran siswa
 $stmt = $mysqli->prepare("
     SELECT p.id, p.alasan, p.created_at, e.name AS ekskul_name
     FROM pendaftaran p

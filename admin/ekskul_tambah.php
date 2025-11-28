@@ -4,7 +4,6 @@ if ($_SESSION['role'] !== 'admin') {
     header('Location: ../verif/login_admin.php');
     exit;
 }
-// admin/ekskul_tambah.php
 require_once __DIR__ . '/../pengaturan/db.php';
 $errors = [];
 

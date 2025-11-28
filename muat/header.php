@@ -5,13 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>E-Ekskul</title>
 
-  <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
@@ -21,7 +18,6 @@
           margin: 0;
       }
 
-      /* ================= SIDEBAR (AMAN, TIDAK DIUBAH) ================= */
       .sidebar {
           background-color: #5a7d9a;
           width: 250px;
@@ -60,10 +56,8 @@
           margin-right: 12px;
       }
 
-      /* =================== MAIN CONTENT (BOOTSTRAP FIX) =================== */
-
       .main-wrapper {
-          margin-left: 250px; /* agar tidak tertutup sidebar */
+          margin-left: 250px;
           padding: 30px;
       }
 
@@ -88,12 +82,10 @@
 
 <body>
 
-<!-- SIDEBAR -->
 <aside class="sidebar">
     <div class="sidebar-header">E-Ekskul</div>
 
     <?php 
-    // Cek role user untuk menentukan sidebar mana yang dipakai
     if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin') {
         include __DIR__.'/sidebar_admin.php';
     } else {
@@ -102,6 +94,4 @@
     ?>
 </aside>
 
-
-<!-- MAIN CONTENT -->
 <div class="main-wrapper">

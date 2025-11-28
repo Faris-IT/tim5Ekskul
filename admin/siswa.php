@@ -12,7 +12,7 @@ $search = isset($_GET['q']) ? trim($_GET['q']) : '';
 
 $sql = "SELECT * FROM siswa";
 if ($search !== '') {
-    $sql .= " WHERE nis LIKE ? OR name LIKE ? OR kelas LIKE ?";
+    $sql .= " WHERE nis LIKE ? OR nama LIKE ? OR kelas LIKE ?";
     $stmt = $mysqli->prepare($sql);
     $like = "%{$search}%";
     $stmt->bind_param('sss', $like, $like, $like);
@@ -38,7 +38,6 @@ $result = $stmt->get_result();
 <table class="table table-striped">
   <thead>
     <tr>
-      <th>ID</th>
       <th>NIS</th>
       <th>Nama</th>
       <th>Kelas</th>
@@ -49,7 +48,6 @@ $result = $stmt->get_result();
   <tbody>
     <?php while ($row = $result->fetch_assoc()): ?>
       <tr>
-        <td><?= $row['id'] ?></td>
         <td><?= htmlspecialchars($row['nis']) ?></td>
         <td><?= htmlspecialchars($row['nama']) ?></td>
         <td><?= htmlspecialchars($row['kelas']) ?></td>

@@ -5,7 +5,6 @@ if ($_SESSION['role'] !== 'admin') {
     exit;
 }
 
-// admin/pendaftaran_edit.php
 require_once __DIR__ . '/../pengaturan/db.php';
 
 $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
@@ -13,11 +12,9 @@ if ($id <= 0) { header("Location: pendaftaran.php"); exit; }
 
 $errors = [];
 
-// ambil daftar siswa & ekskul
 $siswa_q = $mysqli->query("SELECT id, nis, nama FROM siswa ORDER BY nama");
 $ekskul_q = $mysqli->query("SELECT id, name FROM ekstrakurikuler ORDER BY name");
 
-// ambil data existing
 $stmt = $mysqli->prepare("SELECT siswa_id, ekskul_id, alasan FROM pendaftaran WHERE id = ?");
 $stmt->bind_param('i', $id);
 $stmt->execute();
@@ -40,7 +37,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (strlen($alasan) < 10) $errors[] = "Alasan minimal 10 karakter.";
 
     if (empty($errors)) {
-        // cek duplikat selain id ini
         $check = $mysqli->prepare("SELECT id FROM pendaftaran WHERE siswa_id = ? AND ekskul_id = ? AND id != ?");
         $check->bind_param('iii', $siswa_id, $ekskul_id, $id);
         $check->execute();
@@ -64,7 +60,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $upd->close();
     }
 } else {
-    // prefill
     $siswa_id = $data['siswa_id'];
     $ekskul_id = $data['ekskul_id'];
     $alasan = $data['alasan'];

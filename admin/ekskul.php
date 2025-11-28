@@ -4,11 +4,9 @@ if ($_SESSION['role'] !== 'admin') {
     header('Location: ../verif/login_admin.php');
     exit;
 }
-// admin/ekskul.php
 require_once __DIR__ . '/../pengaturan/db.php';
 include __DIR__ . '/../muat/header.php';
 
-// optional search
 $search = isset($_GET['q']) ? trim($_GET['q']) : '';
 if ($search !== '') {
     $sql = "SELECT * FROM ekstrakurikuler WHERE name LIKE ? OR description LIKE ? ORDER BY id DESC";
@@ -35,12 +33,11 @@ if ($search !== '') {
 
 <table class="table table-striped">
   <thead>
-    <tr><th>#</th><th>Nama Ekskul</th><th>Deskripsi</th><th>Aksi</th></tr>
+    <tr><th>Nama Ekskul</th><th>Deskripsi</th><th>Aksi</th></tr>
   </thead>
   <tbody>
   <?php while($row = $result->fetch_assoc()): ?>
     <tr>
-      <td><?= $row['id'] ?></td>
       <td><?= htmlspecialchars($row['name']) ?></td>
       <td><?= nl2br(htmlspecialchars($row['description'] ?? '')) ?></td>
       <td>

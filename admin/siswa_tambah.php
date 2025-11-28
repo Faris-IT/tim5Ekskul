@@ -11,18 +11,15 @@ $errors = [];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    // Hindari deprecated error dengan null coalesce
     $nis     = trim($_POST['nis'] ?? '');
     $name    = trim($_POST['name'] ?? '');
     $kelas   = trim($_POST['kelas'] ?? '');
     $tanggal = trim($_POST['tanggal_lahir'] ?? '');
 
-    // VALIDASI WAJIB
     if ($nis === "" || $name === "" || $kelas === "" || $tanggal === "") {
         $errors[] = "Semua field wajib diisi, termasuk tanggal lahir.";
     }
 
-    // Validasi NIS duplikat
     if (empty($errors)) {
         $check = $mysqli->prepare("SELECT id FROM siswa WHERE nis = ?");
         $check->bind_param('s', $nis);
@@ -35,7 +32,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $check->close();
     }
 
-    // Simpan data jika aman
     if (empty($errors)) {
 
         $stmt = $mysqli->prepare(

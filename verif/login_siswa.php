@@ -3,7 +3,6 @@
     require_once __DIR__ . '/../pengaturan/db.php';
     include __DIR__ . '/../muat/header_login.php';
 
-    // jika sudah login
     if (!empty($_SESSION['siswa_id'])) {
         header('Location: ../siswa/dashboard.php');
         exit;
@@ -14,13 +13,12 @@
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $nis = trim($_POST['nis'] ?? '');
-        $tanggal_lahir_input = trim($_POST['password'] ?? ''); // password = tanggal lahir format DD/MM/YYYY
+        $tanggal_lahir_input = trim($_POST['password'] ?? '');
 
         if ($nis === '' || $tanggal_lahir_input === '') {
             $errors[] = "NIS dan Tanggal Lahir wajib diisi.";
         } else {
 
-            // Cek NIS
             $stmt = $mysqli->prepare("SELECT id, nis, nama, tanggal_lahir FROM siswa WHERE nis = ?");
             $stmt->bind_param('s', $nis);
             $stmt->execute();
@@ -29,18 +27,15 @@
             if ($result->num_rows === 1) {
                 $row = $result->fetch_assoc();
 
-                // Ubah input DD/MM/YYYY → YYYY-MM-DD
                 $tanggal_lahir_input = str_replace('/', '-', $tanggal_lahir_input);
                 $tanggal_lahir_input = date('Y-m-d', strtotime($tanggal_lahir_input));
 
-                // Cocokkan dengan data database
                 if ($tanggal_lahir_input === $row['tanggal_lahir']) {
 
                     session_regenerate_id(true);
                     $_SESSION['siswa_id'] = $row['id'];
                     $_SESSION['siswa_nama'] = $row['nama'];
 
-                    // Role
                     $_SESSION['role'] = 'siswa';
 
                     header('Location: ../siswa/dashboard.php');
@@ -60,7 +55,6 @@
 
     ?>
 
-    <!-- ====== DESAIN LOGIN SISWA ====== -->
     <div class="login-wrapper">
     <div class="login-card">
         <div class="login-left">
@@ -88,8 +82,8 @@
             </div>
 
             <div class="mb-3">
-            <label class="form-label">Tanggal Lahir (YYYY-DD-MM)</label>
-            <input name="password" type="text" placeholder="Contoh: 2007(tahun)-12(tanggal)-08(bulan)" class="form-control">
+            <label class="form-label">Tanggal Lahir (YYYY-MM-DD)</label>
+            <input name="password" type="text" placeholder="Contoh: 2007(tahun)-08(bulan)-27(tanggal)" class="form-control">
             </div>
 
             <button class="btn btn-primary w-100">Login</button>
@@ -103,7 +97,6 @@
     </div>
 
     <style>
-    /* ====== Style login sesuai desainmu ====== */
     .login-wrapper {
     width: 100%;
     height: 100vh;

@@ -1,5 +1,4 @@
 <?php
-// admin/dashboard.php
 session_start();
 if ($_SESSION['role'] !== 'admin') {
     header('Location: ../verif/login_admin.php');
@@ -8,7 +7,6 @@ if ($_SESSION['role'] !== 'admin') {
 
 require_once __DIR__ . '/../pengaturan/db.php';
 
-// simple access control
 if (empty($_SESSION['admin_id'])) {
     header('Location: ../veri/login_admin.php');
     exit;
@@ -16,12 +14,10 @@ if (empty($_SESSION['admin_id'])) {
 
 include __DIR__ . '/../muat/header.php';
 
-// counts
 $countSiswa = $mysqli->query("SELECT COUNT(*) AS cnt FROM siswa")->fetch_assoc()['cnt'] ?? 0;
 $countEkskul = $mysqli->query("SELECT COUNT(*) AS cnt FROM ekstrakurikuler")->fetch_assoc()['cnt'] ?? 0;
 $countPendaftaran = $mysqli->query("SELECT COUNT(*) AS cnt FROM pendaftaran")->fetch_assoc()['cnt'] ?? 0;
 
-// data chart: pendaftaran per ekskul (bar & pie)
 $chart_labels = [];
 $chart_values = [];
 $res = $mysqli->query("SELECT e.name, COUNT(p.id) AS cnt
@@ -32,7 +28,6 @@ while ($r = $res->fetch_assoc()) {
     $chart_labels[] = $r['name'];
     $chart_values[] = (int)$r['cnt'];
 }
-// untuk safety ke JSON
 $labels_json = json_encode($chart_labels);
 $values_json = json_encode($chart_values);
 ?>
@@ -91,13 +86,11 @@ $values_json = json_encode($chart_values);
   </div>
 </div>
 
-<!-- Chart.js CDN -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
   const labels = <?= $labels_json ?>;
   const data = <?= $values_json ?>;
 
-  // Bar chart
   new Chart(document.getElementById('barChart'), {
     type: 'bar',
     data: {
@@ -116,7 +109,6 @@ $values_json = json_encode($chart_values);
     }
   });
 
-  // Pie chart
   new Chart(document.getElementById('pieChart'), {
     type: 'pie',
     data: {

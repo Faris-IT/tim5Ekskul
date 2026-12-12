@@ -1,0 +1,13 @@
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependency & log
+vendor/
+node_modules/
+*.log
+
+# Konfigurasi lokal (jika nanti dipisah dari db.php)
+.env

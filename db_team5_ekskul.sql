@@ -1,5 +1,10 @@
+-- ============================================================
+--  E-Ekskul — skema database & data awal
+--  Import file ini lewat phpMyAdmin atau: mysql -u root < db_team5_ekskul.sql
+-- ============================================================
+
 CREATE DATABASE IF NOT EXISTS `db_team5_ekskul`
-  CHARACTER SET utf8mb4 
+  CHARACTER SET utf8mb4
   COLLATE utf8mb4_general_ci;
 
 USE `db_team5_ekskul`;
@@ -7,7 +12,7 @@ USE `db_team5_ekskul`;
 CREATE TABLE IF NOT EXISTS `siswa` (
   `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   `nis` VARCHAR(20) NOT NULL,
-  `name` VARCHAR(100) NOT NULL,
+  `nama` VARCHAR(100) NOT NULL,
   `kelas` VARCHAR(20) DEFAULT NULL,
   `tanggal_lahir` DATE DEFAULT NULL,
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -40,13 +45,17 @@ CREATE TABLE IF NOT EXISTS `pendaftaran` (
     ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS `admin` (
+CREATE TABLE IF NOT EXISTS `admin_users` (
   `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   `username` VARCHAR(50) NOT NULL UNIQUE,
+  `fullname` VARCHAR(100) NOT NULL,
   `password` VARCHAR(255) NOT NULL,
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- ------------------------------------------------------------
+--  Data awal
+-- ------------------------------------------------------------
 INSERT INTO `ekstrakurikuler` (`name`, `description`) VALUES
 ('Basket', 'Kegiatan olahraga basket'),
 ('Futsal', 'Kegiatan futsal sekolah'),
@@ -54,5 +63,10 @@ INSERT INTO `ekstrakurikuler` (`name`, `description`) VALUES
 ('Desain', 'Desain grafis dan multimedia'),
 ('Pramuka', 'Kegiatan pramuka sekolah');
 
-INSERT INTO `admin` (`username`, `password`)
-VALUES ('admin', 'admin123');
+-- Akun admin demo (ganti password setelah login pertama!)
+INSERT INTO `admin_users` (`username`, `fullname`, `password`)
+VALUES ('admin', 'Administrator', 'admin123');
+
+-- Siswa demo untuk mencoba login siswa (NIS 12345, tanggal lahir 2007-08-27)
+INSERT INTO `siswa` (`nis`, `nama`, `kelas`, `tanggal_lahir`)
+VALUES ('12345', 'Siswa Demo', 'XI RPL 1', '2007-08-27');

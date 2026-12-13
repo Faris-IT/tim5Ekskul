@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="E-Ekskul" width="100%">
+<img src="assets/banner.svg" alt="E-Ekskul" width="100%">
 
 # E-Ekskul
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="E-Ekskul" width="100%">
+<img src="assets/banner.png" alt="E-Ekskul" width="100%">
 
 # E-Ekskul
 
@@ -21,6 +21,35 @@
 Pendaftaran ekskul di banyak sekolah masih memakai kertas atau formulir manual, sehingga data sulit direkap. **E-Ekskul** memindahkan prosesnya ke web: siswa login dengan NIS, memilih ekskul, menuliskan alasan bergabung, lalu admin dapat melihat seluruh pendaftaran lengkap dengan grafik per ekskul.
 
 Dibangun menggunakan PHP native (tanpa framework) dan MySQL.
+
+## 🖼️ Tampilan
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/login-siswa.png" alt="Login Siswa"><br>
+      <b>Login Siswa</b><br>
+      <sub>Masuk dengan NIS dan tanggal lahir</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/login-admin.png" alt="Login Admin"><br>
+      <b>Login Admin</b><br>
+      <sub>Masuk dengan username dan password</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/dashboard-siswa.png" alt="Dashboard Siswa"><br>
+      <b>Dashboard Siswa</b><br>
+      <sub>Ringkasan ekskul dan pendaftaran saya</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/dashboard-admin.png" alt="Dashboard Admin"><br>
+      <b>Dashboard Admin</b><br>
+      <sub>Statistik dan grafik pendaftaran per ekskul</sub>
+    </td>
+  </tr>
+</table>
 
 ## ✨ Fitur
 
@@ -105,16 +134,6 @@ Empat tabel dengan relasi `pendaftaran → siswa` dan `pendaftaran → ekstrakur
 ```
 siswa ──< pendaftaran >── ekstrakurikuler        admin_users
 ```
-
-## 🖼️ Tampilan
-
-<!-- Tambahkan screenshot di folder assets/ lalu hapus tanda komentar:
-| Login | Dashboard Admin |
-|---|---|
-| ![Login](assets/login.png) | ![Dashboard](assets/dashboard-admin.png) |
--->
-
-_Screenshot akan ditambahkan._
 
 ## 🛣️ Rencana Pengembangan
 
